@@ -12,7 +12,7 @@ Para quem mantém o claude-kit. O repositório não tem aplicação nem build: �
 | `templates/` | Modelos de configuração do Claude: `settings.base.json` e `settings.hooks.json`. |
 | `profiles/` | Perfis manuais, escolhidos com `--profile`. |
 | `bin/ai-sync.js` | O comando. |
-| `lint/` | Regra do oxlint contra comentários e checagem do formato do conteúdo. |
+| `lint/` | O oxlint (análise automática do código) com a regra de nunca escrever comentários, e a checagem do formato do conteúdo. |
 | `tests/` | Testes do `ai-sync`, do formato do conteúdo e das automações. |
 | `.changeset/` | Notas de mudança (uma por pull request) e a configuração da ferramenta de versões. |
 | `scripts/` | Scripts das automações de versão e publicação. |

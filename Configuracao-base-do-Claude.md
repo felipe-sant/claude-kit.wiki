@@ -35,6 +35,6 @@ Os ganchos (`hooks`) são listas por evento, e a mesclagem acrescenta os do kit 
 
 ## O que o modelo não faz
 
-- Não concede permissões amplas (o lint, que é a checagem automática do formato do conteúdo, reprova modelo que conceda) e não define `model`.
+- Não concede permissões amplas (a checagem do formato do conteúdo, que roda dentro do `npm run lint`, reprova modelo que conceda) e não define `model`.
 - A única permissão nova, a da pasta de worktrees, vai para o `.claude/settings.local.json`, que fica fora do git.
 - O recurso de time de agentes também só é gravado no `.claude/settings.local.json`, e só quando você pede (veja [Subagentes ou time de agentes](Subagentes-ou-time-de-agentes)).
