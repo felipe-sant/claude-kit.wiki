@@ -6,7 +6,7 @@ O que fica fora do código e continua valendo para quem é dono do repositório.
 
 1. Ter conta no npm e ser dono do escopo `@felipe-sant`, com verificação em dois fatores.
 2. Manter ligada, em Settings, Actions, General, a opção "Allow GitHub Actions to create and approve pull requests". Sem ela, a automação não consegue abrir o pull request de versão.
-3. Ligar o trusted publishing na página do pacote no npm, com o dono `felipe-sant`, o repositório `claude-kit` e o workflow `release.yml`. O npm só deixa ligar isso em um pacote que já existe, e a ligação expira se a primeira publicação feita por ela não acontecer em 2 dias.
+3. Ligar o trusted publishing (o modo em que o npm aceita a publicação vinda deste repositório, sem token guardado) na página do pacote no npm, com o dono `felipe-sant`, o repositório `claude-kit` e o workflow `release.yml`. O npm só deixa ligar isso em um pacote que já existe, e a ligação expira se a primeira publicação feita por ela não acontecer em 2 dias.
 
 ## Em todo pull request de versão
 

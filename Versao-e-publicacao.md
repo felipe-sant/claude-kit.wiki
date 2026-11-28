@@ -27,7 +27,7 @@ O Release usa como texto a seção daquela versão no CHANGELOG, e a tag aponta 
 
 ## 3. A publicação
 
-A publicação usa o trusted publishing do npm: não há token do npm guardado no repositório, e as versões automáticas saem com prova de origem. O passo de ligar isso no npm está em [Passos do dono do repositório](Passos-do-dono).
+A publicação usa o trusted publishing do npm, um modo em que o npm aceita publicar direto a partir deste repositório no GitHub, sem senha nem chave guardada: não há token do npm guardado no repositório, e as versões automáticas saem com prova de origem. O passo de ligar isso no npm está em [Passos do dono do repositório](Passos-do-dono).
 
 A ordem dos passos é publicar primeiro e criar a tag e o Release depois. Por isso, se a publicação falha, a tag não é criada, e rodar a automação de novo tenta publicar outra vez.
 

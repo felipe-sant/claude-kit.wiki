@@ -36,5 +36,5 @@ Sem `--profile`, o `ai-sync` detecta as stacks do projeto e aplica o que vale pa
 
 Além dos arquivos do time, o `ai-sync`:
 
-- libera, em `.claude/settings.local.json`, a pasta de worktrees das tarefas (`<repositório>-worktrees`, ao lado do repositório);
+- libera, em `.claude/settings.local.json`, a pasta de worktrees das tarefas (`<repositório>-worktrees`, ao lado do repositório; uma worktree é uma cópia de trabalho extra do repositório, em outra pasta e com a própria branch);
 - mantém `.claude/team-memory/` e `.claude/settings.local.json` fora do git, acrescentando-os ao `.gitignore` se faltarem.

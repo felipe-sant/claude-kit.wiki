@@ -34,7 +34,7 @@ Resolve uma issue P no padrão de branch, commit e descrição do time.
 - Roda encadeada pela Issue Size Set, todo dia às 02:47 de Brasília (05:47 UTC) e à mão. Cada execução trata uma única issue: a P mais antiga que puder ser tratada.
 - As duas automações nunca rodam ao mesmo tempo (compartilham o mesmo grupo de execução).
 - Está na fila a issue com `Size: P`, sem responsável, sem pull request ligado (nem fechado), sem branch própria (`<tipo>/<número>-...`) e sem dependência aberta.
-- O agente segue o fluxo do time sem montar time e sem pedir aprovação, com a especificação dispensada. Grava a nota de mudança pela regra de versão (patch, minor ou vazia), roda lint, testes e `--check` e só então envia a branch.
+- O agente segue o fluxo do time sem montar time e sem pedir aprovação, com a especificação dispensada. Grava a nota de mudança pela regra de versão (patch, minor ou vazia), roda o lint (análise automática do código), os testes e `--check` (conferência do catálogo) e só então envia a branch.
 - O agente nunca abre o pull request nem faz merge. Um passo próprio da automação, depois do agente, confere a branch, o tamanho, a descrição (as três seções do `pull-request-standard`) e a nota de mudança, monta o título, liga o `Closes #n` e acrescenta a linha "Aberto pelo agente de issues.".
 - Esse passo abre o pull request com o aplicativo do GitHub (ou com o segredo de reserva), e por isso o CI roda nele. Os nomes dos segredos estão em [Passos do dono do repositório](Passos-do-dono).
 - Se o agente percebe que a mudança é major ou maior do que parecia, ele para, explica na issue e troca P por M, sem deixar pull request.

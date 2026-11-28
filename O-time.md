@@ -28,7 +28,7 @@ Não é um agente: é a sessão principal depois de `/team-setup`. Ela é a úni
 
 - O time é montado por tarefa, com quantos agentes do mesmo papel o escopo pedir, e o trabalho é dividido para rodar em paralelo.
 - A orchestrator pede as regras ao `product-owner`, propõe a composição e confirma com você antes de delegar. O `reviewer` entra sempre que houver dev. `qa` e `designer` são opcionais: ela avisa que existem e você decide.
-- Cada tarefa roda em uma worktree própria, confirmada com você, para várias sessões trabalharem juntas no mesmo repositório.
+- Cada tarefa roda em uma worktree própria (uma worktree é uma cópia de trabalho extra do repositório, em outra pasta e com a própria branch), confirmada com você, para várias sessões trabalharem juntas no mesmo repositório.
 - No início, ela pergunta um tema opcional para os nomes (por exemplo, personagens de um anime), o nome dela e o do `product-owner`. O nome de cada dev, do `reviewer`, do `qa` e do `designer` é perguntado só quando eles entram, uma pergunta por agente. Os nomes valem só para a sessão e seguem da abreviação do papel, como `Rika (PO)`.
 - Ela mostra uma tabela com o que cada agente está fazendo quando o time é montado, quando uma fase muda, quando alguém trava e antes de te fazer uma pergunta.
 

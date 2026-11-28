@@ -12,7 +12,7 @@ Dúvidas de regra vão ao `product-owner`; dúvidas maiores vão a você. Tudo p
 
 ## Especificação
 
-Fica em `.specs/<nome-da-branch>.md`, na worktree da tarefa, e vai commitada com a branch.
+Fica em `.specs/<nome-da-branch>.md`, na worktree da tarefa (uma worktree é uma cópia de trabalho extra do repositório, em outra pasta e com a própria branch), e vai commitada com a branch.
 
 - Tem tipo (funcionalidade ou bug), tamanho (pequena, média ou grande) e status.
 - O status segue um ciclo: `em-revisao`, `aprovada`, `em-andamento` e, no fim, `implementada` (funcionalidade) ou `resolvida` (bug). O `sdd` grava a especificação nova sempre como `em-revisao` e só muda o status quando a mensagem diz que o usuário aprovou ou que o reviewer aprovou sem achado em aberto.
@@ -25,13 +25,13 @@ Fica em `.specs/<nome-da-branch>.md`, na worktree da tarefa, e vai commitada com
 
 O gate roda as mesmas checagens que o CI do projeto, em dois níveis:
 
-- **Gate da tarefa**, em todo commit: typecheck (quando existe), o teste da tarefa, o lint e a checagem de formatação dos arquivos alterados (quando há formatador).
+- **Gate da tarefa**, em todo commit: typecheck, a checagem dos tipos do código (quando existe), o teste da tarefa, o lint, a análise automática que aponta erros e maus hábitos no código, e a checagem de formatação dos arquivos alterados (quando há formatador).
 - **Gate de fase**, ao fim de cada fase do plano e antes do `reviewer`: build, suíte completa, lint completo e formatação completa.
 
 O `sdd` descobre os comandos no projeto (`package.json`, `Makefile` ou CI) e os escreve na especificação. Se o typecheck leva minutos, ele marca `Typecheck lento`, com o tempo medido, e o typecheck passa para o gate de fase: commits intermediários podem não compilar.
 
 ## Vários agentes na mesma worktree
 
-Os agentes compartilham o stage do git. Por isso cada um adiciona só os próprios arquivos, por caminho exato, e commita com os caminhos explícitos. A regra `git-standard` detalha isso, e como isolar uma falha sem `stash` nem `reset`.
+Os agentes compartilham o stage do git, a área onde ficam os arquivos já separados para o próximo commit. Por isso cada um adiciona só os próprios arquivos, por caminho exato, e commita com os caminhos explícitos. A regra `git-standard` detalha isso, e como isolar uma falha sem `stash` nem `reset`.
 
 Commits, coautoria e o uso do `.env` pelos agentes estão resumidos no [README](https://github.com/felipe-sant/claude-kit#commits-coautoria-e-env).
