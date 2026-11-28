@@ -1,0 +1,1 @@
+# Sincronização segura e registro
