@@ -39,12 +39,14 @@ Instale as dependências uma vez com `npm ci`.
 | Comando | O que confere |
 | --- | --- |
 | `npm test` | Testes do `ai-sync`, do catálogo, dos perfis, do conteúdo e das automações. Trabalham só em pastas temporárias. |
-| `npm run lint` | O oxlint, com a regra de nunca escrever comentários, e a checagem do formato de agentes, regras, skills, perfis e JSON. |
+| `npm run lint` | O oxlint (análise automática do código), com a regra de nunca escrever comentários, e a checagem do formato de agentes, regras, skills, perfis e JSON. |
 | `node bin/ai-sync.js --check` | Consistência do catálogo e dos perfis. |
 | `npm pack --dry-run` | O que o pacote leva para o npm (só o que o `ai-sync` usa). |
 | `npm run sync` | Aplica o claude-kit neste repositório e atualiza o `.claude/`. |
 
 O GitHub roda o lint, os testes e o Actionlint (que confere os arquivos de workflow) em todo pull request. Toda mudança de comportamento do `ai-sync` ou de formato do conteúdo precisa de teste, e o `ai-sync` nunca pode apagar nem sobrescrever arquivo do usuário.
+
+O fluxo de versão e publicação, do pull request com nota até o npm, está em [Versão e publicação](Versao-e-publicacao), e a nota de mudança em [Nota de mudança e regra de versão](Nota-de-mudanca-e-regra-de-versao).
 
 ## Hook de commit
 
@@ -63,11 +65,11 @@ O `npm ci` roda o script `prepare`, que aponta o `core.hooksPath` do git para `.
 | Tipo de commit | Comportamento |
 | --- | --- |
 | Sem caminhos (`git commit -m "..."`) | O hook compara a pasta com o resultado esperado e já inclui os gerados no commit. |
-| Por caminhos (`git commit -m "..." -- a b`) | O hook compara o que está no stage com o que o sync geraria a partir dele. Se não bater, recusa e lista os arquivos fora de sincronia. |
+| Por caminhos (`git commit -m "..." -- a b`) | O hook compara o que está no stage (a área dos arquivos já separados para o commit) com o que o sync geraria a partir dele. Se não bater, recusa e lista os arquivos fora de sincronia. |
 
 ### Quando ele recusa
 
-- Os gerados não batem com as fontes do commit: rode `npm run sync`, inclua os gerados nos caminhos do commit e commite de novo. Se outro agente tem fontes alteradas e não commitadas na pasta, os gerados refletem o trabalho dele: espere ele commitar ou use uma worktree isolada.
+- Os gerados não batem com as fontes do commit: rode `npm run sync`, inclua os gerados nos caminhos do commit e commite de novo. Se outro agente tem fontes alteradas e não commitadas na pasta, os gerados refletem o trabalho dele: espere ele commitar ou use uma worktree isolada (uma cópia de trabalho extra do repositório, em outra pasta e com a própria branch).
 - O sync falhou a partir do que está no stage: confira o `catalog.json`, os perfis e as fontes preparados para o commit, corrija e prepare de novo.
 - O último commit já está fora de sincronia: até o commit que não toca fonte é recusado, com a mensagem de como corrigir (rode `npm run sync` e commite os gerados que mudaram, pelos caminhos exatos).
 - O último commit tem fontes inválidas: corrija-as e commite a correção antes.
